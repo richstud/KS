@@ -1,0 +1,16 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # every 6 hours
+  workflow_dispatch:         # lets you run manually
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -v "${{ secrets.SUPABASE_URL_1 }}/rest/v1/" \
+          -H "apikey: ${{ secrets.SUPABASE_ANON_KEY_1 }}" \
+          -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY_1 }}"
